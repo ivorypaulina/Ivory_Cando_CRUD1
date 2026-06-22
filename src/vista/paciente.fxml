@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controlador.PacienteController"
+            prefWidth="1050" prefHeight="720"
+            style="-fx-background-color: #f3f0fb;">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox style="-fx-background-color: #7c5cbf; -fx-padding: 14 24;">
+            <Label text="🏥  Sistema de Registro de Pacientes"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Clínica Digital – CRUD con JavaFX + MySQL"
+                   style="-fx-text-fill: #ddd6f3; -fx-font-size: 12px;"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <SplitPane dividerPositions="0.42"
+                   style="-fx-background-color: transparent; -fx-padding: 12;">
+
+            <!-- PANEL FORMULARIO -->
+            <ScrollPane fitToWidth="true"
+                        style="-fx-background-color: transparent; -fx-background: transparent;">
+                <VBox spacing="10" style="-fx-background-color: #faf8ff;
+                                          -fx-padding: 18;
+                                          -fx-background-radius: 8;
+                                          -fx-effect: dropshadow(gaussian, #c9bde8, 6, 0, 0, 2);">
+
+                    <Label text="Datos del Paciente"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #7c5cbf;"/>
+                    <Separator style="-fx-background-color: #c9bde8;"/>
+
+                    <!-- Cédula -->
+                    <Label text="Cédula *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtCedula" promptText="10 dígitos" maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- Nombres -->
+                    <Label text="Nombres *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtNombres" promptText="Ej: Carlos Andrés" maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- Apellidos -->
+                    <Label text="Apellidos *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtApellidos" promptText="Ej: Pérez Gómez" maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- Fecha de nacimiento -->
+                    <Label text="Fecha de Nacimiento *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <DatePicker fx:id="dpFechaNac" maxWidth="Infinity" promptText="dd/mm/aaaa"/>
+
+                    <!-- Género -->
+                    <Label text="Género *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <HBox spacing="16">
+                        <RadioButton fx:id="rbMasculino" text="Masculino"
+                                     style="-fx-text-fill: #5a4080;">
+                            <toggleGroup><ToggleGroup fx:id="tgGenero"/></toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbFemenino" text="Femenino" toggleGroup="$tgGenero"
+                                     style="-fx-text-fill: #5a4080;"/>
+                        <RadioButton fx:id="rbOtro" text="Otro" toggleGroup="$tgGenero"
+                                     style="-fx-text-fill: #5a4080;"/>
+                    </HBox>
+
+                    <!-- Teléfono -->
+                    <Label text="Teléfono *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtTelefono" promptText="09xxxxxxxx o 02xxxxxxxx"
+                               maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- E-mail -->
+                    <Label text="E-mail (opcional)" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtEmail" promptText="usuario@dominio.com"
+                               maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- Tipo de sangre -->
+                    <Label text="Tipo de Sangre *" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <ComboBox fx:id="cbTipoSangre" maxWidth="Infinity" promptText="Seleccione..."/>
+
+                    <!-- Alergias -->
+                    <Label text="Alergias (máx. 300 caracteres)" style="-fx-font-weight: bold; -fx-text-fill: #5a4080;"/>
+                    <TextArea fx:id="taAlergias" promptText="Ingrese alergias conocidas..."
+                              prefRowCount="3" wrapText="true" maxWidth="Infinity"
+                              style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <!-- Estado activo -->
+                    <CheckBox fx:id="chkActivo" text="Paciente Activo" selected="true"
+                              style="-fx-text-fill: #5a4080;"/>
+
+                    <Separator style="-fx-background-color: #c9bde8;"/>
+
+                    <!-- Botones -->
+                    <HBox spacing="10">
+                        <Button fx:id="btnGuardar" text="💾  Guardar"
+                                onAction="#guardar" maxWidth="Infinity"
+                                style="-fx-background-color: #7c5cbf; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;">
+                            <HBox.margin><Insets/></HBox.margin>
+                        </Button>
+                        <Button fx:id="btnEliminar" text="🗑  Eliminar"
+                                onAction="#eliminar" maxWidth="Infinity"
+                                style="-fx-background-color: #b05ca0; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <Button fx:id="btnLimpiar" text="🔄  Limpiar"
+                                onAction="#limpiarFormulario" maxWidth="Infinity"
+                                style="-fx-background-color: #9e8ec0; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <HBox.margin><Insets/></HBox.margin>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+
+            <!-- PANEL TABLA -->
+            <VBox spacing="10"
+                  style="-fx-background-color: #faf8ff;
+                         -fx-padding: 18;
+                         -fx-background-radius: 8;
+                         -fx-effect: dropshadow(gaussian, #c9bde8, 6, 0, 0, 2);">
+
+                <Label text="Pacientes Registrados"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #7c5cbf;"/>
+
+                <!-- Búsqueda en tiempo real -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="🔍 Buscar:" style="-fx-text-fill: #5a4080;"/>
+                    <TextField fx:id="txtBusqueda" promptText="Cédula, nombre o apellido..."
+                               HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                               style="-fx-border-color: #c9bde8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                </HBox>
+
+                <Separator style="-fx-background-color: #c9bde8;"/>
+
+                <TableView fx:id="tablaPacientes" VBox.vgrow="ALWAYS"
+                           style="-fx-font-size: 12px;">
+                    <columns>
+                        <TableColumn fx:id="colCedula"     text="Cédula"       prefWidth="90"/>
+                        <TableColumn fx:id="colNombres"    text="Nombres"      prefWidth="110"/>
+                        <TableColumn fx:id="colApellidos"  text="Apellidos"    prefWidth="110"/>
+                        <TableColumn fx:id="colFechaNac"   text="Fecha Nac."   prefWidth="90"/>
+                        <TableColumn fx:id="colGenero"     text="Género"       prefWidth="80"/>
+                        <TableColumn fx:id="colTelefono"   text="Teléfono"     prefWidth="100"/>
+                        <TableColumn fx:id="colEmail"      text="E-mail"       prefWidth="140"/>
+                        <TableColumn fx:id="colTipoSangre" text="Sangre"       prefWidth="65"/>
+                        <TableColumn fx:id="colActivo"     text="Activo"       prefWidth="60"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay pacientes registrados."
+                               style="-fx-text-fill: #9e8ec0;"/>
+                    </placeholder>
+                </TableView>
+
+                <Label text="💡 Haz clic en una fila para editar el paciente."
+                       style="-fx-text-fill: #9e8ec0; -fx-font-size: 11px;"/>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+</BorderPane>
